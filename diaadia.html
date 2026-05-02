@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dia a Dia</title>
+  <style>
+    /* ========= Base i Topbar ========= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #F5F5F5; color: #333; }
+    .app-container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #2A9D8F;
+      color: #FFF;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      width: calc(100% + 16rem);
+      margin: 0 -8rem;
+      left: 0;
+    }
+    .topbar img {
+      position: absolute;
+      left: 2rem;
+      width: 65px;
+      height: 65px;
+      cursor: pointer;
+      background: #FFF;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.3s ease;
+    }
+    .topbar h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .topbar img:hover {
+      transform: translateY(-50%) scale(1.1);
+    }
+    .nav-links {
+      position: absolute;
+      right: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: #FFF;
+      background: #E76F51;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      text-align: center;
+      transition: background 0.3s;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .nav-link:hover {
+      background: #D65A41;
+    }
+    .date-header {
+      font-size: 1.4rem;
+      color: #2A9D8F;
+      margin: 2rem 0 1rem;
+      text-align: center;
+    }
+    #ordersContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .order-card {
+      position: relative;
+      background: #FFF;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .order-card h3 {
+      font-size: 1.2rem;
+      color: #2A9D8F;
+      margin-bottom: .75rem;
+    }
+    .order-card p {
+      margin: .25rem 0;
+      font-size: .95rem;
+    }
+    .order-card p span { font-weight: 600; }
+    .delete-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #E76F51;
+      transition: color .2s, transform .2s;
+    }
+    .delete-btn:hover {
+      color: #D65A41;
+      transform: scale(1.2);
+    }
+    .footer {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .confirm-button {
+      background: #2A9D8F;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .confirm-button:hover {
+      background: #21867a;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Topbar -->
+    <div class="topbar">
+      <a href="index.php"><img src="logo.png" alt="Logo"></a>
+      <h1>Dia a Dia</h1>
+      <div class="nav-links">
+        <a href="calendari.php" class="nav-link">Calendari</a>
+        <a href="crearcomanda.php" class="nav-link">Crear Comanda</a>
+        <a href="llistatviatges.php" class="nav-link">Llistat</a>
+      </div>
+    </div>
+
+    <!-- Data -->
+    <div class="date-header" id="dateHeader">Comandes de avui</div>
+
+    <!-- Contenidor de comandes -->
+    <div id="ordersContainer"></div>
+
+    <!-- Botó de confirmar -->
+    <div class="footer">
+      <button id="confirmBtn" class="confirm-button">Confirmar comanda</button>
+    </div>
+  </div>
+
+  <script>
+    // === DADES DE MOSTRA ===
+    const orders = [
+      {
+        id: 1, tipus: 'Recollida', client: 'Jardí Aquàtic',
+        telefon: '612345678', empresa: 'Aqua Services',
+        data: '2025-05-14', hora: '08:00',
+        ubicacio: 'C/ Llacuna, 45, Barcelona',
+        km: 12.3, import: 150.00,
+        prioritat: 'Alta', transport: 'Camió Javi', materials: '10 palets de fustes'
+      },
+      {
+        id: 2, tipus: 'Enviament', client: 'Projecte Important',
+        telefon: '622334455', empresa: 'Construct SL',
+        data: '2025-05-14', hora: '10:30',
+        ubicacio: 'Av. Constitució, 12, Girona',
+        km: 78.9, import: 320.50,
+        prioritat: 'Mitjana', transport: 'Furgoneta', materials: '15 unitats de maquinària'
+      },
+      {
+        id: 3, tipus: 'Recollida', client: 'Empresa B',
+        telefon: '600112233', empresa: 'Logístic BCN',
+        data: '2025-05-14', hora: '13:00',
+        ubicacio: 'Polígon Ind. Nord, Terrassa',
+        km: 34.2, import: 85.75,
+        prioritat: 'Baixa', transport: 'Camió Antonio', materials: '5 palets de plàstic'
+      }
+    ];
+
+    // Obté els paràmetres 'transport' i 'date' de l'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const transportFilter = urlParams.get('transport'); // Exemple: "Camió Javi"
+    const dateFilter = urlParams.get('date'); // Exemple: "2025-05-14"
+
+    // Depuració: Mostra els valors dels paràmetres
+    console.log('Transport seleccionat:', transportFilter);
+    console.log('Data seleccionada:', dateFilter);
+
+    // Actualitza el títol segons el transport seleccionat
+    const dateHeader = document.getElementById('dateHeader');
+    if (transportFilter && dateFilter) {
+      dateHeader.textContent = `Comandes del transport: ${transportFilter} per al dia ${dateFilter}`;
+    } else {
+      dateHeader.textContent = `Comandes de totes les comandes`;
+    }
+
+    // Filtra les comandes segons el transport i la data seleccionats
+    const filteredOrders = orders.filter(order => {
+      const matchTransport = !transportFilter || order.transport === transportFilter;
+      const matchDate = !dateFilter || order.data === dateFilter;
+
+      // Depuració: Mostra si cada comanda passa el filtre
+      console.log('Comanda:', order, 'Coincideix transport?', matchTransport, 'Coincideix data?', matchDate);
+
+      return matchTransport && matchDate;
+    });
+
+    // Depuració: Mostra les comandes filtrades
+    console.log('Comandes filtrades:', filteredOrders);
+
+    // Mostra les comandes filtrades
+    const ordersContainer = document.getElementById('ordersContainer');
+    filteredOrders.forEach(order => {
+      const orderCard = document.createElement('div');
+      orderCard.className = 'order-card';
+      orderCard.innerHTML = `
+        <h3>${order.hora} – ${order.tipus}</h3>
+        <p><span>Client:</span> ${order.client}</p>
+        <p><span>Telèfon:</span> ${order.telefon}</p>
+        <p><span>Empresa:</span> ${order.empresa}</p>
+        <p><span>Km:</span> ${order.km.toFixed(1)} km</p>
+        <p><span>Import:</span> ${order.import.toFixed(2)} €</p>
+        <p><span>Ubicació:</span> ${order.ubicacio}</p>
+        <p><span>Prioritat:</span> ${order.prioritat}</p>
+        <p><span>Transport:</span> ${order.transport}</p>
+        <p><span>Materials:</span> ${order.materials}</p>
+      `;
+      ordersContainer.appendChild(orderCard);
+    });
+  </script>
+</body>
+</html>

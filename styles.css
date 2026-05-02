@@ -1,0 +1,121 @@
+/* Reset i tipografia bàsica */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Contenidor principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Top bar */
+.topbar {
+  position: relative; /* per poder posicionar el logo absolutament */
+  display: flex;
+  align-items: center; /* centra verticalment el títol (<h1>) */
+  justify-content: center; /* centra horitzontalment el títol */
+  background: #2A9D8F;
+  color: #FFF;
+  padding: 0 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  margin: 1.5rem auto 0 auto;
+  min-height: 120px;
+}
+
+/* Logo a l'esquerra, fora del flux flex */
+.topbar img {
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 65px;
+  height: 65px;
+  background: #FFF;
+  border-radius: 50%;
+  padding: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.topbar img:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Títol centrat dins de .topbar */
+.topbar-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Graella de targetes de selecció */
+.sel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+  gap: 2%;
+  width: 90%;
+  margin-top: 2%;
+}
+
+/* Targeta individual */
+.sel-card {
+  background: #FFF;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.sel-card:hover {
+  transform: translateY(-5px);
+}
+
+.sel-card h2 {
+  font-size: 1.25rem;
+  color: #2A9D8F;
+  margin-bottom: 0.5rem;
+}
+
+.sel-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.sel-card button {
+  background: #2A9D8F;
+  color: #FFF;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sel-card button:hover {
+  background: #247A70;
+}
+
+/* Responsiu */
+@media (max-width: 768px) {
+  .topbar-title {
+    font-size: 5vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-title {
+    font-size: 6vw;
+  }
+}
